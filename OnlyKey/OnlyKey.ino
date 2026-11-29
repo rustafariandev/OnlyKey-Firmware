@@ -1375,7 +1375,7 @@ void fw_hash(unsigned char *hashptr) {
     unsigned char smesg[17000];
     unsigned long adr = fwstartadr;
     //Hash current fw in hashptr
-    while (adr <= 0x36060) { //13 blocks of 16384 bytes, last block 0x36060 - 0x3A060
+    while (adr <= fwstartadr + 0x30000) { // = 0x36060 on hardware //13 blocks of 16384 bytes, last block 0x36060 - 0x3A060
         okcore_flashget_common(smesg, (unsigned long *)adr, 16384); //Read each block
         if (adr == (unsigned long)fwstartadr) {
             fw_sha512(hashptr, smesg, 16384); //hash this block
